@@ -20,24 +20,21 @@ public class OrderServiceImpl implements OrderService {
 
 	private final OrderRepository repository;
 	private final InMemoryOrderQueue inMemoryQueue;
-	
 
 	@Autowired
 	public OrderServiceImpl(OrderRepository repository, InMemoryOrderQueue inMemoryQueue) {
 		this.repository = repository;
 		this.inMemoryQueue = inMemoryQueue;
 	}
-	
-	
 
 	@Override
 	@Transactional
 	public OrderResponseDTO placeOrder(OrderRequestDTO request) {
 		OrderEntity entity = OrderMapper.toEntity(request);
 		OrderEntity saved = repository.save(entity);
-		
-	    inMemoryQueue.enqueue(saved.getId());
-		
+
+		inMemoryQueue.enqueue(saved.getId());
+
 		return OrderMapper.toDto(saved);
 	}
 

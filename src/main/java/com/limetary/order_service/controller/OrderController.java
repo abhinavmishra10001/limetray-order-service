@@ -23,12 +23,10 @@ public class OrderController {
 		this.service = service;
 	}
 
-
 	@PostMapping
 	public ResponseEntity<OrderResponseDTO> placeOrder(@Valid @RequestBody OrderRequestDTO request) {
 		return ResponseEntity.ok(service.placeOrder(request));
 	}
-
 
 	@GetMapping
 	public ResponseEntity<Page<OrderResponseDTO>> getAllOrders(@RequestParam(defaultValue = "0") int page,
@@ -38,7 +36,6 @@ public class OrderController {
 		Pageable pageable = PageRequest.of(page, size, Sort.by(dir, sortBy));
 		return ResponseEntity.ok(service.getAllOrders(pageable));
 	}
-
 
 	@GetMapping("/{id}")
 	public ResponseEntity<OrderResponseDTO> getOrderById(@PathVariable Long id) throws OrderServiceException {

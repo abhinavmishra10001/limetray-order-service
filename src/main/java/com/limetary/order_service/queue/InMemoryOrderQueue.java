@@ -14,7 +14,6 @@ public class InMemoryOrderQueue {
         queue.offer(orderId);
     }
 
-    // Poll an orderId from queue
     public Long poll() {
         return queue.poll();
     }

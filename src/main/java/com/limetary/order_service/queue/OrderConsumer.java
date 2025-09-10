@@ -11,31 +11,31 @@ import com.limetary.order_service.repository.OrderRepository;
 @Component
 public class OrderConsumer {
 
-    private final InMemoryOrderQueue queue;
-    private final OrderRepository repository;
+	private final InMemoryOrderQueue queue;
+	private final OrderRepository repository;
 
-    @Autowired
-    public OrderConsumer(InMemoryOrderQueue queue, OrderRepository repository) {
-        this.queue = queue;
-        this.repository = repository;
-    }
+	@Autowired
+	public OrderConsumer(InMemoryOrderQueue queue, OrderRepository repository) {
+		this.queue = queue;
+		this.repository = repository;
+	}
 
-    @Scheduled(fixedDelay = 5000)
-    @Transactional
-    public void consume() {
-        Long orderId;
-        while ((orderId = queue.poll()) != null) {
-            final Long idToProcess = orderId;
-            repository.findById(idToProcess).ifPresent(order -> {
-              
-                order.setStatus(OrderStatus.PROCESSING);
-                repository.save(order);
+	@Scheduled(fixedDelay = 5000)
+	@Transactional
+	public void consume() {
+		Long orderId;
+		while ((orderId = queue.poll()) != null) {
+			final Long idToProcess = orderId;
+			repository.findById(idToProcess).ifPresent(order -> {
 
-                order.setStatus(OrderStatus.PROCESSED);
-                repository.save(order);
+				order.setStatus(OrderStatus.PROCESSING);
+				repository.save(order);
 
-                System.out.println("Processed order: " + idToProcess);
-            });
-        }
-    }
+				order.setStatus(OrderStatus.PROCESSED);
+				repository.save(order);
+
+				System.out.println("Processed order: " + idToProcess);
+			});
+		}
+	}
 }

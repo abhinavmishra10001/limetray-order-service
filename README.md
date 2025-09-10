@@ -1,4 +1,4 @@
-## LimeTray Order Service (Backend Assignment)
+### LimeTray Order Service (Backend Assignment)
 
 ## Overview
 This is a Spring Boot backend service for processing **food delivery orders**.  
@@ -9,12 +9,12 @@ It supports:
 - Updating order status manually
 - Asynchronous background order processing (via in-memory queue simulating AWS SQS)
 
-Tech Stack:
+##Tech Stack:
 - Java 17
 - Spring Boot 3.x
 - Spring Data JPA
 - MySQL
-- In-memory queue (simulating AWS SQS, can be swapped for real SQS)
+- In-memory queue (simulating AWS SQS)
 - Maven
 
 ---
@@ -24,12 +24,11 @@ Tech Stack:
 1. Prerequisites
 - Java 17+
 - Maven 3+
-- MySQL (local installation or Docker)
+- MySQL (local installation)
 
 2. Clone the repository
 
 git clone https://github.com/abhinavmishra10001/limetray-order-service.git
-cd limetray-order-service
 
 
 
@@ -57,7 +56,7 @@ CREATE TABLE IF NOT EXISTS orders (
 
 ##Copy the example file and set your MySQL username/password:
 
-cp src/main/resources/application.properties.example src/main/resources/application.properties
+src/main/resources/application.properties.example src/main/resources/application.properties
 
 #Edit application.properties:
 spring.datasource.url=jdbc:mysql://localhost:3306/limetray_orders
@@ -173,18 +172,26 @@ Base URL: http://localhost:8081/api/orders
 2. The order ID is pushed into an in-memory queue.
 
 3. A background consumer runs every 5 seconds:
+
     a. Marks order as PROCESSING
+    
     b. Then immediately marks order as PROCESSED
 
 4. To test:
-    a. Place an order (POST /api/orders)
-    b. Immediately fetch (GET /api/orders/{id}) → status will be CREATED
-    c. Wait ~5 seconds and fetch again → status becomes PROCESSED
+
+    a. Place an order (**POST** /api/orders)
+    
+    b. Immediately fetch (**GET** /api/orders/{id}) → status will be CREATED
+    
+    c. Wait 5 seconds and fetch again → status becomes PROCESSED
 
 ###Notes
 
 a. orderTime is set automatically by the server when an order is placed. Clients should not send orderTime in the request.
+
 b. OrderMapper converts between DB entity (items stored as comma-separated string) and DTO (items as List<String>).
+
 c. Exception handling via ApiExceptionHandler gives clean error messages.
+
 d. Indexes on order_time and status optimize queries.
 
